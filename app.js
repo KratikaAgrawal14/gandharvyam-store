@@ -3,6 +3,10 @@ const P=window.PRODUCTS,C=window.CONFIG,$=s=>document.querySelector(s);
 const inr=n=>"₹"+n.toLocaleString("en-IN");
 let cart={};try{cart=JSON.parse(localStorage.getItem("gv_cart")||"{}")}catch(e){}
 let cat="All";
+const EXT=["webp","jpg","png","jpeg"];
+window.gvImg=function(el){const i=+el.dataset.i+1,id=el.src.split("/").pop().split(".")[0];
+  if(i<EXT.length){el.dataset.i=i;el.src="images/"+id+"."+EXT[i];}
+  else el.parentNode.innerHTML=`<div class="pouch"><i>GANDHARVYAM</i><em>${el.dataset.size}</em></div>`;};
 const save=()=>{try{localStorage.setItem("gv_cart",JSON.stringify(cart))}catch(e){}};
 
 function filters(){
@@ -12,7 +16,7 @@ function filters(){
 function grid(){
   $("#grid").innerHTML=P.filter(p=>cat==="All"||p.cat===cat).map(p=>{
     const off=Math.round((1-p.price/p.mrp)*100);
-    return `<article class="card"><div class="pack"><div class="pouch"><i>GANDHARVYAM</i><em>${p.size}</em></div></div>
+    return `<article class="card"><div class="pack"><img src="images/${p.id}.webp" data-i="0" data-size="${p.size}" alt="${p.name} ${p.size}" loading="lazy" onerror="gvImg(this)"></div>
     <div class="card-body"><h3>${p.name}</h3><span class="size">${p.size}</span><span class="note">${p.note}</span>
     <div class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>${off}% off</em></div>
     <button class="btn gold" data-add="${p.id}">Add to cart</button></div></article>`}).join("");
@@ -39,6 +43,12 @@ document.addEventListener("click",e=>{
   if(t.closest("#openCart"))open(true);
   if(t.closest("#closeCart")||t.id==="scrim")open(false);
 });
+if(matchMedia("(hover:hover)").matches){
+  const g=$("#grid");
+  g.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
+    c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*10+"deg")});
+  g.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
 $("#checkout").addEventListener("click",()=>{
   let sub=0;const lines=Object.keys(cart).map(id=>{const p=P.find(x=>x.id===id);sub+=p.price*cart[id];return `• ${p.name} (${p.size}) x ${cart[id]} = ${inr(p.price*cart[id])}`});

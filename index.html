@@ -24,8 +24,10 @@
     <p>Mamra almonds, creamy cashews and pure Mongra saffron. Unpolished, unprocessed and packed fresh in small batches.</p>
     <div class="hero-cta"><a class="btn gold" href="#shop">Shop the collection</a><a class="btn ghost" href="#story">Our story</a></div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 400 460">
+  <div class="hero-art">
+    <canvas id="hero3d" aria-hidden="true"></canvas>
+    <img class="hero-img" src="images/hero.png" alt="Gandharvyam premium dry fruits" hidden onload="this.hidden=false" onerror="this.remove()">
+    <svg aria-hidden="true" viewBox="0 0 400 460">
       <defs>
         <radialGradient id="g1" cx="35%" cy="30%"><stop offset="0" stop-color="#F3DFA8"/><stop offset=".55" stop-color="#C9993F"/><stop offset="1" stop-color="#7A5518"/></radialGradient>
         <radialGradient id="g2" cx="35%" cy="30%"><stop offset="0" stop-color="#C98A4B"/><stop offset="1" stop-color="#6B3A17"/></radialGradient>
@@ -78,7 +80,9 @@
     <button class="btn gold full" id="checkout">Order on WhatsApp</button>
   </div>
 </aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="products.js"></script>
 <script src="app.js"></script>
+<script src="hero3d.js"></script>
 </body>
 </html>
